@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - name: Checkout repository
@@ -23,14 +23,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle cache
+      - name: Set up Gradle (with wrapper fallback)
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      - name: Detect Gradle executable
+        id: gradle_cmd
+        shell: bash
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            echo "cmd=./gradlew" >> "$GITHUB_OUTPUT"
+            echo "Using repository Gradle Wrapper (./gradlew)."
+          else
+            echo "cmd=gradle" >> "$GITHUB_OUTPUT"
+            echo "gradlew not found in repository root; falling back to system gradle."
+          fi
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        shell: bash
+        run: "${{ steps.gradle_cmd.outputs.cmd }}" assembleDebug --no-daemon
 
       - name: Upload OEPlay Debug APK
         uses: actions/upload-artifact@v4
@@ -39,22 +52,51 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      - name: Build Release APK (unsigned if keystore secrets not configured)
+      - name: Decode Release Keystore (without exposing secrets)
+        id: signing
+        shell: bash
         env:
-          KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$STORE_PASSWORD" ]; then
-            ./gradlew assembleRelease --no-daemon
+          set +x
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            mkdir -p app/keystore
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > app/keystore/oeplay-release.jks
+            if [ -s "app/keystore/oeplay-release.jks" ]; then
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              echo "Release keystore decoded successfully."
+            else
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "Error: decoded keystore file is empty."
+              exit 1
+            fi
           else
-            echo "No release keystore secrets configured; skipping signed release build."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets are incomplete; skipping signed release build."
           fi
 
-      - name: Upload OEPlay Release APK
-        if: env.STORE_PASSWORD != ''
+      - name: Build Signed Release APK
+        if: steps.signing.outputs.ready == 'true'
+        shell: bash
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/app/keystore/oeplay-release.jks
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: "${{ steps.gradle_cmd.outputs.cmd }}" assembleRelease --no-daemon
+
+      - name: Upload OEPlay Signed Release APK
+        if: steps.signing.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: OEPlay-release-apk
           path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: warn
+          if-no-files-found: error
+
+      - name: Clean up decoded keystore
+        if: always()
+        shell: bash
+        run: rm -f app/keystore/oeplay-release.jks
