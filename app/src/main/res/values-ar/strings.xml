@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OEPlay</string>
+
+    <!-- Brand & Login -->
+    <string name="login_tagline">بث مباشر وأفلام بواجهة زجاجية سريعة لأندرويد تي في</string>
+    <string name="login_username_hint">اسم المستخدم</string>
+    <string name="login_password_hint">كلمة المرور</string>
+    <string name="login_sign_in">تسجيل الدخول</string>
+    <string name="login_demo_mode">تجربة الوضع التجريبي</string>
+    <string name="login_checking_endpoint">جاري الاتصال الآمن (%1$d/%2$d)…</string>
+    <string name="login_connecting">جاري التحقق…</string>
+    <string name="login_footer_note">يتم اختيار السيرفر تلقائياً وبشكل مخفي في الخلفية.</string>
+    <string name="error_empty_credentials">يرجى إدخال اسم المستخدم وكلمة المرور.</string>
+    <string name="error_login_failed">تعذر تسجيل الدخول. تأكد من البيانات وحاول مجدداً.</string>
+
+    <!-- Navigation & Common -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_live_tv">البث المباشر</string>
+    <string name="nav_vod">الأفلام والمسلسلات</string>
+    <string name="nav_search">بحث</string>
+    <string name="nav_favorites">المفضلة</string>
+    <string name="nav_refresh">تحديث</string>
+    <string name="nav_settings">إعدادات</string>
+    <string name="action_play_now">تشغيل الآن</string>
+    <string name="action_details">التفاصيل</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+
+    <!-- Live TV -->
+    <string name="live_all_channels">جميع القنوات</string>
+    <string name="live_favorites">المفضلة</string>
+    <string name="live_search_hint">ابحث عن قناة…</string>
+    <string name="live_groups_title">الباقات</string>
+    <string name="live_badge">مباشر</string>
+    <string name="live_syncing">جاري تحديث الباقات…</string>
+    <string name="live_synced">تم تحديث القائمة</string>
+    <string name="live_empty_channels">لا توجد قنوات مطابقة للبحث.</string>
+    <string name="live_player_error">البث غير متاح حالياً، جاري تجربة الصيغة البديلة…</string>
+    <string name="live_zap_hint">▲/▼ تبديل سريع • OK شريط المعلومات • رجوع الباقات</string>
+    <string name="cat_sport">الرياضة</string>
+    <string name="cat_arabic">قنوات عربية</string>
+    <string name="cat_french">قنوات فرنسية</string>
+    <string name="cat_news">الأخبار</string>
+    <string name="cat_docs">وثائقيات</string>
+    <string name="cat_kids">الأطفال</string>
+    <string name="cat_music">موسيقى</string>
+
+    <!-- VOD & Series -->
+    <string name="vod_cat_all">الكل</string>
+    <string name="vod_cat_foreign">أفلام أجنبية</string>
+    <string name="vod_cat_arabic">أفلام عربية</string>
+    <string name="vod_cat_action">أكشن وإثارة</string>
+    <string name="vod_cat_series">مسلسلات</string>
+    <string name="vod_cat_scifi">خيال علمي</string>
+    <string name="vod_search_hint">ابحث عن فيلم أو مسلسل…</string>
+    <string name="vod_empty">لا توجد عناوين في هذا القسم.</string>
+    <string name="vod_row_featured">المميز الآن</string>
+    <string name="vod_row_movies">أفلام</string>
+    <string name="vod_row_series">مسلسلات</string>
+    <string name="series_seasons">المواسم</string>
+    <string name="series_episodes">الحلقات</string>
+    <string name="series_cast">البطولة: %1$s</string>
+    <string name="series_director">الإخراج: %1$s</string>
+    <string name="series_season_label">الموسم %1$d</string>
+    <string name="series_episode_prefix">ح%1$02d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة واتجاه الواجهة</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_lang_fr">Français (LTR)</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_account_section">الحساب والتحديث</string>
+    <string name="settings_account_status">الحساب: %1$s • الصلاحية: %2$s</string>
+    <string name="settings_servers_loaded">مجموعة السيرفرات الاحتياطية: %1$d</string>
+    <string name="settings_refresh_now">تحديث السيرفرات والقنوات</string>
+    <string name="settings_prefer_ts">تفضيل MPEG-TS (.ts) للبث المباشر</string>
+    <string name="settings_auto_update">فحص تحديثات GitHub عند الفتح</string>
+    <string name="settings_check_update_now">فحص التحديثات الآن</string>
+    <string name="settings_advanced_endpoints">روابط GitHub المتقدمة (قابلة للتعديل)</string>
+    <string name="settings_config_url_hint">رابط ملف السيرفرات JSON (GitHub Raw)</string>
+    <string name="settings_repo_hint">مستودع الإصدارات (owner/repo)</string>
+    <string name="settings_saved">تم حفظ الإعدادات</string>
+    <string name="settings_up_to_date">لديك أحدث إصدار (%1$s).</string>
+    <string name="settings_version_label">OEPlay الإصدار %1$s</string>
+
+    <!-- Update Dialog -->
+    <string name="update_title">تحديث جديد متاح (%1$s)</string>
+    <string name="update_default_notes">تحسينات في السرعة والثبات جاهزة للتحميل والتثبيت.</string>
+    <string name="update_download_install">تحميل وتثبيت</string>
+    <string name="update_later">لاحقاً</string>
+    <string name="update_downloading">جاري تحميل التحديث… %1$d%%</string>
+    <string name="update_failed">فشل تحميل التحديث: %1$s</string>
+    <string name="update_permission_needed">اسمح بتثبيت التطبيقات من مصادر غير معروفة لإكمال التحديث.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_oeplay_logo">شعار OEPlay</string>
+    <string name="cd_channel_logo">شعار القناة</string>
+    <string name="cd_favorite_toggle">إضافة أو إزالة من المفضلة</string>
+    <string name="cd_poster">ملصق العرض</string>
+    <string name="cd_backdrop">خلفية العرض</string>
+    <string name="cd_back">رجوع</string>
+</resources>

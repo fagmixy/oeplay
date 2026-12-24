@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OEPlay Brand Palette (derived from attached logo) -->
+    <color name="oe_crimson">#E50914</color>
+    <color name="oe_crimson_bright">#FF2432</color>
+    <color name="oe_crimson_dark">#9E060E</color>
+    <color name="oe_crimson_soft">#33E50914</color>
+
+    <!-- Obsidian Cinema Surfaces -->
+    <color name="oe_bg_obsidian">#070709</color>
+    <color name="oe_bg_surface">#0E1016</color>
+    <color name="oe_bg_elevated">#151821</color>
+
+    <!-- Lightweight Glassmorphism Overlays (No Blur Shaders) -->
+    <color name="oe_glass_heavy">#CC0A0D13</color>
+    <color name="oe_glass_panel">#B30B0E14</color>
+    <color name="oe_glass_card">#99141822</color>
+    <color name="oe_glass_card_focused">#D91E1218</color>
+    <color name="oe_glass_chip">#661C202B</color>
+    <color name="oe_glass_stroke">#2EFFFFFF</color>
+    <color name="oe_glass_stroke_strong">#59FFFFFF</color>
+
+    <!-- Typography -->
+    <color name="oe_text_primary">#FFFFFF</color>
+    <color name="oe_text_secondary">#B8BFC9</color>
+    <color name="oe_text_muted">#7E8796</color>
+
+    <!-- Accents & Status -->
+    <color name="oe_star_gold">#F5B700</color>
+    <color name="oe_status_online">#22C55E</color>
+    <color name="oe_scrim_transparent">#00000000</color>
+    <color name="oe_scrim_dark">#E6070709</color>
+</resources>

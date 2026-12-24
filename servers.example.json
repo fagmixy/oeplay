@@ -1,0 +1,11 @@
+{
+  "mode": "replace",
+  "servers": [
+    { "scheme": "http", "host": "server1.example.com", "port": 8080 },
+    { "scheme": "http", "host": "server2.example.com", "port": 8080 },
+    { "scheme": "http", "host": "server3.example.com", "port": 80 },
+    { "scheme": "https", "host": "server4.example.com", "port": 443 },
+    { "scheme": "http", "host": "server5.example.com", "port": 25461 },
+    { "scheme": "https", "host": "server6.example.com", "port": 443 }
+  ]
+}

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OEPlay</string>
+
+    <!-- Brand & Login -->
+    <string name="login_tagline">IPTV &amp; VOD glassmorphique ultra-rapide pour Android TV</string>
+    <string name="login_username_hint">Nom d\'utilisateur</string>
+    <string name="login_password_hint">Mot de passe</string>
+    <string name="login_sign_in">Connexion</string>
+    <string name="login_demo_mode">Mode Démo</string>
+    <string name="login_checking_endpoint">Connexion sécurisée (%1$d/%2$d)…</string>
+    <string name="login_connecting">Authentification…</string>
+    <string name="login_footer_note">Le routage serveur est géré automatiquement en arrière-plan.</string>
+    <string name="error_empty_credentials">Veuillez saisir l\'identifiant et le mot de passe.</string>
+    <string name="error_login_failed">Échec de connexion. Vérifiez vos identifiants.</string>
+
+    <!-- Navigation & Common -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_live_tv">TV en direct</string>
+    <string name="nav_vod">Films &amp; Séries</string>
+    <string name="nav_search">Recherche</string>
+    <string name="nav_favorites">Favoris</string>
+    <string name="nav_refresh">Actualiser</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="action_play_now">Lire</string>
+    <string name="action_details">Détails</string>
+    <string name="action_back">Retour</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_sign_out">Déconnexion</string>
+
+    <!-- Live TV -->
+    <string name="live_all_channels">Toutes les chaînes</string>
+    <string name="live_favorites">Favoris</string>
+    <string name="live_search_hint">Rechercher une chaîne…</string>
+    <string name="live_groups_title">Bouquets</string>
+    <string name="live_badge">DIRECT</string>
+    <string name="live_syncing">Mise à jour des bouquets…</string>
+    <string name="live_synced">Liste actualisée</string>
+    <string name="live_empty_channels">Aucune chaîne trouvée.</string>
+    <string name="live_player_error">Flux indisponible. Bascule de secours…</string>
+    <string name="live_zap_hint">▲/▼ Zapping • OK OSD • Retour Bouquets</string>
+    <string name="cat_sport">Sports</string>
+    <string name="cat_arabic">Chaînes Arabes</string>
+    <string name="cat_french">Chaînes Françaises</string>
+    <string name="cat_news">Actualités</string>
+    <string name="cat_docs">Documentaires</string>
+    <string name="cat_kids">Enfants</string>
+    <string name="cat_music">Musique</string>
+
+    <!-- VOD & Series -->
+    <string name="vod_cat_all">Tout</string>
+    <string name="vod_cat_foreign">Films Étrangers</string>
+    <string name="vod_cat_arabic">Films Arabes</string>
+    <string name="vod_cat_action">Action &amp; Thriller</string>
+    <string name="vod_cat_series">Séries</string>
+    <string name="vod_cat_scifi">Séries Sci-Fi</string>
+    <string name="vod_search_hint">Rechercher un film ou série…</string>
+    <string name="vod_empty">Aucun titre dans cette section.</string>
+    <string name="vod_row_featured">À la une</string>
+    <string name="vod_row_movies">Films</string>
+    <string name="vod_row_series">Séries</string>
+    <string name="series_seasons">Saisons</string>
+    <string name="series_episodes">Épisodes</string>
+    <string name="series_cast">Casting : %1$s</string>
+    <string name="series_director">Réalisateur : %1$s</string>
+    <string name="series_season_label">Saison %1$d</string>
+    <string name="series_episode_prefix">E%1$02d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue &amp; direction</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_lang_fr">Français (LTR)</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_account_section">Compte &amp; Sync</string>
+    <string name="settings_account_status">Compte : %1$s • Expire : %2$s</string>
+    <string name="settings_servers_loaded">Serveurs de secours : %1$d actifs</string>
+    <string name="settings_refresh_now">Actualiser serveurs et catalogue</string>
+    <string name="settings_prefer_ts">Préférer MPEG-TS (.ts) en direct</string>
+    <string name="settings_auto_update">Vérifier GitHub Releases au démarrage</string>
+    <string name="settings_check_update_now">Vérifier les mises à jour</string>
+    <string name="settings_advanced_endpoints">Liens GitHub avancés (modifiables)</string>
+    <string name="settings_config_url_hint">URL JSON des serveurs (GitHub Raw)</string>
+    <string name="settings_repo_hint">Dépôt GitHub Releases (owner/repo)</string>
+    <string name="settings_saved">Paramètres enregistrés</string>
+    <string name="settings_up_to_date">Vous utilisez la dernière version (%1$s).</string>
+    <string name="settings_version_label">OEPlay v%1$s</string>
+
+    <!-- Update Dialog -->
+    <string name="update_title">Mise à jour disponible (%1$s)</string>
+    <string name="update_default_notes">Des améliorations de rapidité et stabilité sont disponibles.</string>
+    <string name="update_download_install">Télécharger &amp; Installer</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_downloading">Téléchargement… %1$d%%</string>
+    <string name="update_failed">Échec du téléchargement : %1$s</string>
+    <string name="update_permission_needed">Autorisez les sources inconnues pour terminer l\'installation.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_oeplay_logo">Logo OEPlay</string>
+    <string name="cd_channel_logo">Logo de la chaîne</string>
+    <string name="cd_favorite_toggle">Ajouter aux favoris</string>
+    <string name="cd_poster">Affiche</string>
+    <string name="cd_backdrop">Image de fond</string>
+    <string name="cd_back">Retour</string>
+</resources>

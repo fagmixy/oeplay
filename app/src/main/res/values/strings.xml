@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OEPlay</string>
+
+    <!-- Brand & Login -->
+    <string name="login_tagline">Glassmorphic Live TV &amp; VOD for Android TV</string>
+    <string name="login_username_hint">Username</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_sign_in">Sign In</string>
+    <string name="login_demo_mode">Try Demo Mode</string>
+    <string name="login_checking_endpoint">Connecting securely (%1$d/%2$d)…</string>
+    <string name="login_connecting">Signing in…</string>
+    <string name="login_footer_note">Server routing is managed automatically in the background.</string>
+    <string name="error_empty_credentials">Please enter both username and password.</string>
+    <string name="error_login_failed">Sign in failed. Check your credentials or try again.</string>
+
+    <!-- Navigation & Common -->
+    <string name="nav_home">Home</string>
+    <string name="nav_live_tv">Live TV</string>
+    <string name="nav_vod">Movies &amp; Series</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_refresh">Refresh</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_play_now">Play Now</string>
+    <string name="action_details">Details</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_sign_out">Sign Out</string>
+
+    <!-- Live TV -->
+    <string name="live_all_channels">All Channels</string>
+    <string name="live_favorites">Favorites</string>
+    <string name="live_search_hint">Search channels…</string>
+    <string name="live_groups_title">Groups</string>
+    <string name="live_badge">LIVE</string>
+    <string name="live_syncing">Updating playlist…</string>
+    <string name="live_synced">Playlist updated</string>
+    <string name="live_empty_channels">No channels match your filter.</string>
+    <string name="live_player_error">Stream unavailable. Switching backup format…</string>
+    <string name="live_zap_hint">D-Pad ▲/▼ Zap • OK Overlay • Back Groups</string>
+    <string name="cat_sport">Sports</string>
+    <string name="cat_arabic">Arabic TV</string>
+    <string name="cat_french">French TV</string>
+    <string name="cat_news">News</string>
+    <string name="cat_docs">Documentaries</string>
+    <string name="cat_kids">Kids</string>
+    <string name="cat_music">Music</string>
+
+    <!-- VOD & Series -->
+    <string name="vod_cat_all">All</string>
+    <string name="vod_cat_foreign">Foreign Movies</string>
+    <string name="vod_cat_arabic">Arabic Movies</string>
+    <string name="vod_cat_action">Action &amp; Thriller</string>
+    <string name="vod_cat_series">Series</string>
+    <string name="vod_cat_scifi">Sci-Fi Series</string>
+    <string name="vod_search_hint">Search movies &amp; series…</string>
+    <string name="vod_empty">No titles found in this section.</string>
+    <string name="vod_row_featured">Featured Now</string>
+    <string name="vod_row_movies">Movies</string>
+    <string name="vod_row_series">Series</string>
+    <string name="series_seasons">Seasons</string>
+    <string name="series_episodes">Episodes</string>
+    <string name="series_cast">Cast: %1$s</string>
+    <string name="series_director">Director: %1$s</string>
+    <string name="series_season_label">Season %1$d</string>
+    <string name="series_episode_prefix">E%1$02d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language &amp; Layout Direction</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_lang_fr">Français (LTR)</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_account_section">Account &amp; Sync</string>
+    <string name="settings_account_status">Account: %1$s • Expires: %2$s</string>
+    <string name="settings_servers_loaded">Failover pool: %1$d servers active</string>
+    <string name="settings_refresh_now">Refresh Servers &amp; Catalog</string>
+    <string name="settings_prefer_ts">Prefer MPEG-TS (.ts) for Live TV</string>
+    <string name="settings_auto_update">Check GitHub Releases on startup</string>
+    <string name="settings_check_update_now">Check for Updates</string>
+    <string name="settings_advanced_endpoints">Advanced GitHub Endpoints (Editable)</string>
+    <string name="settings_config_url_hint">GitHub Raw JSON Server List URL</string>
+    <string name="settings_repo_hint">GitHub Releases Repo (owner/repo)</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings_up_to_date">You are on the latest version (%1$s).</string>
+    <string name="settings_version_label">OEPlay v%1$s</string>
+
+    <!-- Update Dialog -->
+    <string name="update_title">Update Available (%1$s)</string>
+    <string name="update_default_notes">Performance improvements and stability fixes are ready to install.</string>
+    <string name="update_download_install">Download &amp; Install</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_failed">Update download failed: %1$s</string>
+    <string name="update_permission_needed">Allow installing unknown apps to finish updating OEPlay.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_oeplay_logo">OEPlay Logo</string>
+    <string name="cd_channel_logo">Channel Logo</string>
+    <string name="cd_favorite_toggle">Toggle Favorite</string>
+    <string name="cd_poster">Title Poster</string>
+    <string name="cd_backdrop">Featured Backdrop</string>
+    <string name="cd_back">Go Back</string>
+</resources>

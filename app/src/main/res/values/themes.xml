@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OEPlay" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/oe_crimson</item>
+        <item name="colorPrimaryVariant">@color/oe_crimson_dark</item>
+        <item name="colorOnPrimary">@color/oe_text_primary</item>
+        <item name="colorSecondary">@color/oe_crimson_bright</item>
+        <item name="colorOnSecondary">@color/oe_text_primary</item>
+        <item name="android:windowBackground">@color/oe_bg_obsidian</item>
+        <item name="android:colorBackground">@color/oe_bg_obsidian</item>
+        <item name="colorSurface">@color/oe_bg_surface</item>
+        <item name="colorOnSurface">@color/oe_text_primary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/oe_bg_obsidian</item>
+        <item name="android:textColorPrimary">@color/oe_text_primary</item>
+        <item name="android:textColorSecondary">@color/oe_text_secondary</item>
+    </style>
+
+    <style name="Theme.OEPlay.Fullscreen" parent="Theme.OEPlay">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+    </style>
+
+    <style name="OEPlayGlassDialog" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="colorSurface">@color/oe_bg_surface</item>
+        <item name="colorPrimary">@color/oe_crimson</item>
+    </style>
+</resources>
