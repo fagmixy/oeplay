@@ -15,8 +15,8 @@ android {
     applicationId = "com.aistudio.oeplay.tvxqrk"
     minSdk = 24
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = System.getenv("OEPLAY_VERSION_CODE")?.toIntOrNull() ?: 1
+    versionName = System.getenv("OEPLAY_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "1.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

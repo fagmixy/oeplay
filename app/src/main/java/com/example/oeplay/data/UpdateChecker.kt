@@ -91,17 +91,36 @@ class UpdateChecker(
             }
         }
 
+    fun getCachedApkForRelease(release: UpdateRelease): File? {
+        val safeName = release.versionName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        val file = File(File(context.cacheDir, "updates"), "oeplay-$safeName.apk")
+        if (!file.exists() || file.length() <= 0L) return null
+        if (release.apkSizeBytes > 0L && file.length() != release.apkSizeBytes) return null
+        return file
+    }
+
     suspend fun downloadApk(
-        apkUrl: String,
+        release: UpdateRelease,
         onProgress: (percent: Int) -> Unit
     ): Result<File> = withContext(Dispatchers.IO) {
+        val apkUrl = release.apkDownloadUrl
         if (apkUrl.isBlank()) {
             return@withContext Result.failure(IllegalArgumentException("Missing APK asset URL"))
         }
+        getCachedApkForRelease(release)?.let { cached ->
+            withContext(Dispatchers.Main) { onProgress(100) }
+            return@withContext Result.success(cached)
+        }
         try {
             val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
-            val outFile = File(updatesDir, "oeplay-update.apk")
-            if (outFile.exists()) outFile.delete()
+            val safeName = release.versionName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
+            val outFile = File(updatesDir, "oeplay-$safeName.apk")
+            // Clean up older cached APKs to save TV storage
+            updatesDir.listFiles()?.forEach { f ->
+                if (f.name != outFile.name && f.name.endsWith(".apk")) f.delete()
+            }
+            val tempFile = File(updatesDir, "oeplay-$safeName.part")
+            if (tempFile.exists()) tempFile.delete()
 
             val request = Request.Builder()
                 .url(apkUrl)
@@ -113,11 +132,11 @@ class UpdateChecker(
                     return@withContext Result.failure(Exception("HTTP ${resp.code}"))
                 }
                 val body = resp.body ?: return@withContext Result.failure(Exception("Empty APK body"))
-                val total = body.contentLength()
+                val total = if (body.contentLength() > 0L) body.contentLength() else release.apkSizeBytes
                 var downloaded = 0L
                 val buffer = ByteArray(8192)
                 body.byteStream().use { input ->
-                    FileOutputStream(outFile).use { output ->
+                    FileOutputStream(tempFile).use { output ->
                         while (true) {
                             val read = input.read(buffer)
                             if (read == -1) break
@@ -131,6 +150,11 @@ class UpdateChecker(
                         output.flush()
                     }
                 }
+            }
+            if (outFile.exists()) outFile.delete()
+            if (!tempFile.renameTo(outFile)) {
+                tempFile.copyTo(outFile, overwrite = true)
+                tempFile.delete()
             }
             withContext(Dispatchers.Main) { onProgress(100) }
             Result.success(outFile)

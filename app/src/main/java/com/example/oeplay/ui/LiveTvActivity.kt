@@ -98,6 +98,14 @@ class LiveTvActivity : AppCompatActivity() {
 
         // 2. Non-blocking background sync of Xtream bouquets & channels
         refreshCatalogInBackground(showToast = false)
+
+        // 3. Check GitHub Releases (fagmixy/oeplay) for newer signed APK version
+        lifecycleScope.launch {
+            val release = app.updateChecker.checkLatestRelease(force = false)
+            if (release != null) {
+                UpdateDialogHelper.show(this@LiveTvActivity, release)
+            }
+        }
     }
 
     private fun setupAdapters() {

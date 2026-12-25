@@ -3,15 +3,22 @@ name: Build OEPlay Android APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Version name for this release (e.g. 1.0.1)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
 
     steps:
       - name: Checkout repository
@@ -28,31 +35,39 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
-      - name: Detect Gradle executable
-        id: gradle_cmd
+      - name: Compute version and detect Gradle command
+        id: meta
         shell: bash
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.release_version }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x ./gradlew
-            echo "cmd=./gradlew" >> "$GITHUB_OUTPUT"
+            echo "gradle_cmd=./gradlew" >> "$GITHUB_OUTPUT"
             echo "Using repository Gradle Wrapper (./gradlew)."
           else
-            echo "cmd=gradle" >> "$GITHUB_OUTPUT"
-            echo "gradlew not found in repository root; falling back to system gradle."
+            echo "gradle_cmd=gradle" >> "$GITHUB_OUTPUT"
+            echo "gradlew not found; falling back to system gradle."
           fi
 
-      - name: Build Debug APK
-        shell: bash
-        run: "${{ steps.gradle_cmd.outputs.cmd }}" assembleDebug --no-daemon
+          if [ -n "$INPUT_VERSION" ]; then
+            CLEAN_VER="${INPUT_VERSION#v}"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            CLEAN_VER="${REF_NAME#v}"
+          else
+            CLEAN_VER="1.0.${RUN_NUMBER}"
+          fi
 
-      - name: Upload OEPlay Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: OEPlay-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          # Monotonically increasing versionCode ensures Android installs updates in-place
+          VERSION_CODE=$((100 + RUN_NUMBER))
+          echo "version_name=${CLEAN_VER}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "Prepared versionName=${CLEAN_VER}, versionCode=${VERSION_CODE}"
 
-      - name: Decode Release Keystore (without exposing secrets)
+      - name: Decode Release Keystore safely
         id: signing
         shell: bash
         env:
@@ -75,8 +90,24 @@ jobs:
             fi
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets are incomplete; skipping signed release build."
+            echo "Release signing secrets are missing or empty."
           fi
+
+      - name: Build Debug APK
+        shell: bash
+        env:
+          OEPLAY_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          OEPLAY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+        run: |
+          GRADLE_CMD="${{ steps.meta.outputs.gradle_cmd }}"
+          "$GRADLE_CMD" assembleDebug --no-daemon
+
+      - name: Upload OEPlay Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OEPlay-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
 
       - name: Build Signed Release APK
         if: steps.signing.outputs.ready == 'true'
@@ -86,15 +117,62 @@ jobs:
           STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: "${{ steps.gradle_cmd.outputs.cmd }}" assembleRelease --no-daemon
+          OEPLAY_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
+          OEPLAY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+        run: |
+          set +x
+          GRADLE_CMD="${{ steps.meta.outputs.gradle_cmd }}"
+          "$GRADLE_CMD" assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$STORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
 
-      - name: Upload OEPlay Signed Release APK
+          RELEASE_APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          if [ -z "$RELEASE_APK" ]; then
+            echo "Error: No release APK was generated."
+            exit 1
+          fi
+          TARGET_APK="app/build/outputs/apk/release/OEPlay-v${OEPLAY_VERSION_NAME}-release.apk"
+          if [ "$RELEASE_APK" != "$TARGET_APK" ]; then
+            cp "$RELEASE_APK" "$TARGET_APK"
+          fi
+          echo "Generated signed APK: $TARGET_APK"
+
+      - name: Verify Release APK Signature
+        if: steps.signing.outputs.ready == 'true'
+        shell: bash
+        env:
+          OEPLAY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
+        run: |
+          TARGET_APK="app/build/outputs/apk/release/OEPlay-v${OEPLAY_VERSION_NAME}-release.apk"
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -n "$SDK_DIR" ] && [ -d "$SDK_DIR/build-tools" ]; then
+            APKSIGNER=$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -n 1)
+            if [ -n "$APKSIGNER" ]; then
+              "$APKSIGNER" verify --print-certs "$TARGET_APK" | head -n 5
+            fi
+          fi
+
+      - name: Upload OEPlay Signed Release APK Artifact
         if: steps.signing.outputs.ready == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: OEPlay-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: OEPlay-v${{ steps.meta.outputs.version_name }}-release-apk
+          path: app/build/outputs/apk/release/OEPlay-v${{ steps.meta.outputs.version_name }}-release.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release (on tag push or manual release)
+        if: steps.signing.outputs.ready == 'true' && (github.ref_type == 'tag' || github.event.inputs.release_version != '')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version_name }}
+          name: OEPlay v${{ steps.meta.outputs.version_name }}
+          body: |
+            New signed release of OEPlay (v${{ steps.meta.outputs.version_name }}).
+            Supports direct in-app update over your existing installation without uninstalling.
+          files: app/build/outputs/apk/release/OEPlay-v${{ steps.meta.outputs.version_name }}-release.apk
+          make_latest: "true"
 
       - name: Clean up decoded keystore
         if: always()

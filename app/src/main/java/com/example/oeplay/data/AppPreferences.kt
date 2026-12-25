@@ -129,9 +129,9 @@ class AppPreferences(private val context: Context) {
         private const val KEY_FAV_LIVE = "fav_live_ids"
         private const val KEY_FAV_VOD = "fav_vod_ids"
 
-        // Replace with your real GitHub Raw JSON URL and GitHub repository slug:
+        // Default GitHub repository and Raw JSON server list for OEPlay:
         const val DEFAULT_REMOTE_CONFIG_URL =
-            "https://raw.githubusercontent.com/YOUR_USERNAME/oeplay-config/main/servers.json"
-        const val DEFAULT_GITHUB_REPO = "YOUR_USERNAME/oeplay-releases"
+            "https://raw.githubusercontent.com/fagmixy/oeplay/main/servers.json"
+        const val DEFAULT_GITHUB_REPO = "fagmixy/oeplay"
     }
 }

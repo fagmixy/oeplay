@@ -61,7 +61,7 @@ object UpdateDialogHelper {
             binding.tvUpdateProgress.text = activity.getString(R.string.update_downloading, 0)
 
             activity.lifecycleScope.launch {
-                val result = app.updateChecker.downloadApk(release.apkDownloadUrl) { pct ->
+                val result = app.updateChecker.downloadApk(release) { pct ->
                     binding.progressUpdate.progress = pct
                     binding.tvUpdateProgress.text =
                         activity.getString(R.string.update_downloading, pct)
