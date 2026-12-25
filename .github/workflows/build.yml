@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: 'Version name for this release (e.g. 1.0.1)'
+        description: 'Version name for this release (e.g. 1.0.5)'
         required: false
         type: string
 
@@ -91,26 +91,10 @@ jobs:
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "Release signing secrets are missing or empty."
+            exit 1
           fi
 
-      - name: Build Debug APK
-        shell: bash
-        env:
-          OEPLAY_VERSION_CODE: ${{ steps.meta.outputs.version_code }}
-          OEPLAY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
-        run: |
-          GRADLE_CMD="${{ steps.meta.outputs.gradle_cmd }}"
-          "$GRADLE_CMD" assembleDebug --no-daemon
-
-      - name: Upload OEPlay Debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: OEPlay-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
       - name: Build Signed Release APK
-        if: steps.signing.outputs.ready == 'true'
         shell: bash
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/app/keystore/oeplay-release.jks
@@ -140,7 +124,6 @@ jobs:
           echo "Generated signed APK: $TARGET_APK"
 
       - name: Verify Release APK Signature
-        if: steps.signing.outputs.ready == 'true'
         shell: bash
         env:
           OEPLAY_VERSION_NAME: ${{ steps.meta.outputs.version_name }}
@@ -154,23 +137,15 @@ jobs:
             fi
           fi
 
-      - name: Upload OEPlay Signed Release APK Artifact
-        if: steps.signing.outputs.ready == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: OEPlay-v${{ steps.meta.outputs.version_name }}-release-apk
-          path: app/build/outputs/apk/release/OEPlay-v${{ steps.meta.outputs.version_name }}-release.apk
-          if-no-files-found: error
-
-      - name: Publish GitHub Release (on tag push or manual release)
-        if: steps.signing.outputs.ready == 'true' && (github.ref_type == 'tag' || github.event.inputs.release_version != '')
+      - name: Publish Direct Release APK to GitHub Releases
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.meta.outputs.version_name }}
           name: OEPlay v${{ steps.meta.outputs.version_name }}
           body: |
-            New signed release of OEPlay (v${{ steps.meta.outputs.version_name }}).
-            Supports direct in-app update over your existing installation without uninstalling.
+            Direct signed APK release of OEPlay (v${{ steps.meta.outputs.version_name }}).
+            Download the `.apk` file directly below (no ZIP) or update automatically inside the app.
           files: app/build/outputs/apk/release/OEPlay-v${{ steps.meta.outputs.version_name }}-release.apk
           make_latest: "true"
 

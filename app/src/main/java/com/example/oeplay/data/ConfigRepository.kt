@@ -112,14 +112,13 @@ class ConfigRepository(
 
         /**
          * 5 built-in static fallback servers (scheme, host, port).
-         * Replace these placeholders with your own Xtream backup endpoints.
          */
         val DEFAULT_FALLBACK_SERVERS = listOf(
-            ServerConfig(scheme = "http", host = "dns1.oeplay-backup.example", port = 8080),
-            ServerConfig(scheme = "http", host = "dns2.oeplay-backup.example", port = 8080),
-            ServerConfig(scheme = "http", host = "dns3.oeplay-backup.example", port = 80),
-            ServerConfig(scheme = "https", host = "dns4.oeplay-backup.example", port = 443),
-            ServerConfig(scheme = "http", host = "dns5.oeplay-backup.example", port = 25461)
+            ServerConfig(scheme = "http", host = "cdmgtsn.com", port = 80),
+            ServerConfig(scheme = "http", host = "tmcdn.trade", port = 80),
+            ServerConfig(scheme = "http", host = "tv.111ott.cc", port = 80),
+            ServerConfig(scheme = "http", host = "maglinepro.cc", port = 80),
+            ServerConfig(scheme = "http", host = "1mgcdn.com", port = 80)
         )
     }
 }

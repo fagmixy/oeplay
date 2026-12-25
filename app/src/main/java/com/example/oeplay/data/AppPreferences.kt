@@ -131,7 +131,7 @@ class AppPreferences(private val context: Context) {
 
         // Default GitHub repository and Raw JSON server list for OEPlay:
         const val DEFAULT_REMOTE_CONFIG_URL =
-            "https://raw.githubusercontent.com/fagmixy/oeplay/main/servers.json"
+            "https://raw.githubusercontent.com/fagmixy/oeplay/main/config.json"
         const val DEFAULT_GITHUB_REPO = "fagmixy/oeplay"
     }
 }

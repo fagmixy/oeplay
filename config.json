@@ -1,0 +1,10 @@
+{
+  "mode": "replace",
+  "servers": [
+    { "scheme": "http", "host": "cdmgtsn.com", "port": 80 },
+    { "scheme": "http", "host": "tmcdn.trade", "port": 80 },
+    { "scheme": "http", "host": "tv.111ott.cc", "port": 80 },
+    { "scheme": "http", "host": "maglinepro.cc", "port": 80 },
+    { "scheme": "http", "host": "1mgcdn.com", "port": 80 }
+  ]
+}
